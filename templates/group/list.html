@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Guruhlar ro‘yxati ({{ group_count }})</h2>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="{% url 'create-group' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Yangi guruh qo‘shish
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Guruhlar jadvali</h5>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0 align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>№</th>
+                    <th>Guruh nomi</th>
+                    <th>Kurs</th>
+                    <th>O‘qituvchi</th>
+                    <th>O‘quvchilar soni</th>
+                    <th>Boshlanish</th>
+                    <th>Tugash</th>
+                    <th>Amallar</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for group in groups %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td class="fw-bold">{{ group.name }}</td>
+                    <td>{{ group.course }}</td>
+                    <td>{{ group.teacher }}</td>
+                    <td>{{ group.students.count }}</td>
+                    <td>{{ group.start_date|date:"d.m.Y" }}</td>
+                    <td>{{ group.end_date|date:"d.m.Y" }}</td>
+                    <td>
+                        <a href="{% url 'detail-group' group.pk %}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-eye"></i> Batafsil
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-3">
+                        Hozircha guruhlar mavjud emas.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

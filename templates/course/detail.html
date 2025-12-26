@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Kurs: {{ course.name }}</h2>
+
+<div class="row justify-content-center g-4">
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0">
+
+            <!-- Kurs rasmi -->
+            {% if course.image %}
+                <img src="{{ course.image.url }}" class="card-img-top rounded-top" alt="{{ course.name }}">
+            {% else %}
+                <img src="https://via.placeholder.com/600x350?text=Course+Image" class="card-img-top rounded-top">
+            {% endif %}
+
+            <div class="card-body d-flex flex-column">
+                <!-- Kurs nomi -->
+                <h5 class="card-title">{{ course.name }}</h5>
+
+                <!-- Description + Back tugma bir qatorda -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mt-3">
+                    <p class="card-text text-muted mb-3 mb-md-0" style="flex: 1;">
+                        {{ course.description }}
+                    </p>
+
+                    <!-- Orqaga tugma -->
+                    <a href="{% url 'list-course' %}" class="btn-back ms-md-3">
+                        <i class="bi bi-arrow-left-circle"></i> Orqaga
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card footer -->
+            <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-primary">{{ course.price }} so'm</span>
+                <a href="{% url 'update-course' course.pk %}" class="btn btn-sm btn-primary">
+                    Edit
+                </a>
+                <a href="{% url 'delete-course' course.pk %}" class="btn btn-sm btn-primary">
+                    Delete
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tugma style -->
+<style>
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+        border: 1px solid #cdd5e0;
+        color: #0d6efd;
+        text-decoration: none;
+        transition: all 0.25s ease-in-out;
+        white-space: nowrap;
+    }
+
+    .btn-back i {
+        margin-right: 8px;
+        font-size: 18px;
+        vertical-align: middle;
+    }
+
+    .btn-back:hover {
+        background: #0d6efd;
+        color: #ffffff;
+        border-color: #0d6efd;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(13,110,253,0.25);
+    }
+</style>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .error-wrapper {
+        min-height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at top, #e8f0ff, #ffffff);
+        text-align: center;
+        padding: 20px;
+    }
+
+    .error-code {
+        font-size: 260px;
+        font-weight: 900;
+        color: #0d6efd;
+        line-height: 0.9;
+        text-shadow: 0 0 35px rgba(13,110,253,0.5),
+                     0 0 50px rgba(13,110,253,0.3);
+        animation: zoomIn 0.6s ease-out;
+        letter-spacing: -10px;
+    }
+
+    @keyframes zoomIn {
+        from { transform: scale(0.7); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .error-title {
+        font-size: 38px;
+        font-weight: 700;
+        margin-top: 10px;
+    }
+
+    .error-desc {
+        max-width: 500px;
+        margin: 15px auto 30px;
+        font-size: 18px;
+        color: #6c757d;
+    }
+
+    .btn-back {
+        padding: 12px 34px;
+        font-size: 20px;
+        border-radius: 14px;
+    }
+</style>
+
+<div class="error-wrapper">
+
+    <div>
+        <div class="error-code">404</div>
+
+        <div class="error-title">Sahifa topilmadi</div>
+
+        <p class="error-desc">
+            Kechirasiz, bu sahifa mavjud emas yoki o‘chirib yuborilgan.
+            Manzilni tekshiring yoki bosh sahifaga qayting.
+        </p>
+
+        <a href="{% url 'list-course' %}" class="btn btn-primary btn-back">
+            <i class="bi bi-arrow-left-circle"></i> Ortga qaytish
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

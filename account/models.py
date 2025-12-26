@@ -8,4 +8,4 @@ class CustomUser(AbstractUser):
         ('teacher','Teacher'),
         ('admin','Admin')
     )
-    role = models.CharField(max_length=10, choices=ROLE_CHOICES)
+    role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='student')

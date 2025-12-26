@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        {% if form.instance.pk %}
+                            Kursni tahrirlash
+                        {% else %}
+                            Yangi kurs qo‘shish
+                        {% endif %}
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- NAME -->
+                        <div class="mb-3">
+                            <label class="form-label">Kurs nomi</label>
+                            {{ form.name }}
+                        </div>
+
+                        <!-- IMAGE -->
+                        <div class="mb-3">
+                            <label class="form-label">Kurs rasmi</label>
+                            {{ form.image }}
+                        </div>
+
+                        <!-- DESCRIPTION -->
+                        <div class="mb-3">
+                            <label class="form-label">Tavsif</label>
+                            {{ form.description }}
+                        </div>
+
+                        <!-- DURATION -->
+                        <div class="mb-3">
+                            <label class="form-label">Davomiyligi</label>
+                            {{ form.duration }}
+                        </div>
+
+                        <!-- PRICE -->
+                        <div class="mb-3">
+                            <label class="form-label">Narxi (so'm)</label>
+                            {{ form.price }}
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'list-course' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Orqaga
+                            </a>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i>
+                                Saqlash
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- FORM STYLE -->
+<style>
+    input, textarea, select {
+        width: 100% !important;
+    }
+
+    input, textarea, select {
+        border-radius: 0.6rem !important;
+        padding: 10px !important;
+        border: 1px solid #ced4da !important;
+    }
+
+    input:focus, textarea:focus, select:focus {
+        border-color: #0d6efd !important;
+        box-shadow: 0 0 0 0.15rem rgba(13,110,253,.3) !important;
+    }
+</style>
+
+{% endblock %}

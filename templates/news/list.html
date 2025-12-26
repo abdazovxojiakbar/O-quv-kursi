@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Yangiliklar ro‘yxati</h2>
+<div class="d-flex justify-content-end mb-3">
+    <a href="{% url 'news-create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Yangi yangilik
+    </a>
+</div>
+
+<div class="row g-4">
+    {% for n in news %}
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            {% if n.image %}
+            <img src="{{ n.image.url }}" class="card-img-top" alt="{{ n.title }}">
+            {% else %}
+            <img src="https://via.placeholder.com/600x350?text=News+Image" class="card-img-top">
+            {% endif %}
+
+            <div class="card-body">
+                <h5 class="card-title">{{ n.title }}</h5>
+                <p class="card-text text-muted">{{ n.content|truncatewords:20 }}</p>
+            </div>
+
+            <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
+                <span class="text-muted small">{{ n.created_at|date:"d.m.Y H:i" }}</span>
+                <div>
+                    <a href="{% url 'news-update' n.pk %}" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <a href="{% url 'news-delete' n.pk %}" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted">Hozircha yangiliklar mavjud emas.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Guruh haqida ma'lumot</h2>
+
+    <a href="{% url 'list-group' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Orqaga
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">{{ group.name }} — batafsil ma'lumot</h5>
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered align-middle">
+            <tbody>
+                <tr>
+                    <th width="30%">Guruh nomi</th>
+                    <td>{{ group.name }}</td>
+                </tr>
+
+                <tr>
+                    <th>Kurs</th>
+                    <td>{{ group.course }}</td>
+                </tr>
+
+                <tr>
+                    <th>O‘qituvchi</th>
+                    <td>{{ group.teacher }}</td>
+                </tr>
+
+                <tr>
+                    <th>O‘quvchilar soni</th>
+                    <td>{{ group.students.count }}</td>
+                </tr>
+
+                <tr>
+                    <th>Boshlanish sanasi</th>
+                    <td>{{ group.start_date|date:"d.m.Y" }}</td>
+                </tr>
+
+                <tr>
+                    <th>Tugash sanasi</th>
+                    <td>{{ group.end_date|date:"d.m.Y" }}</td>
+                </tr>
+
+                <tr>
+                    <th>O‘quvchilar ro‘yxati</th>
+                    <td>
+                        {% if group.students.all %}
+                            <ul class="mb-0">
+                                {% for student in group.students.all %}
+                                    <li>{{ student }}</li>
+                                {% empty %}
+                                    <span class="text-muted">Talabalar mavjud emas.</span>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-end">
+            <a href="{% url 'update-group' group.pk %}" class="btn btn-primary me-2">
+                <i class="bi bi-pencil"></i> Tahrirlash
+            </a>
+            <a href="{% url 'delete-group' group.pk %}" class="btn btn-danger">
+                <i class="bi bi-trash"></i> O‘chirish
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
